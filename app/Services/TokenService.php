@@ -15,7 +15,31 @@ class TokenService {
     public function generateToken( $user ) {
 
         $token = $user->createToken( $user->name . "Token" )->plainTextToken;
-            
+             
+        $adminAbility =[
+            "users:create",
+            "users:read",
+            "users:update",
+            "users:delete",
+
+            "drinks:create",
+            "drinks:read",
+            "drinks:update",
+        
+            "packgages:create",
+            "packgages:read",
+            "packgages:update",
+        
+            "types:create",
+            "types:read",
+            "types:update",
+
+            "user_profiles:create",
+            "user_profiles:read",
+            "user_profiles:update",
+            "user_profiles:delete"
+        ];
+
         return $token;
     }
 
